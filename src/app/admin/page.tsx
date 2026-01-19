@@ -12,8 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { Lock } from "lucide-react";
-import { getCandidates, getVotingStatus, getShowResultsStatus } from "@/lib/actions";
-import { Candidate } from "@/lib/types";
+import { getAspirations } from "@/lib/actions";
+import { Aspiration } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const loginSchema = z.object({
@@ -28,9 +28,7 @@ const AUTH_COOKIE_NAME = "admin-authenticated";
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [candidates, setCandidates] = useState<Candidate[] | null>(null);
-  const [votingStatus, setVotingStatus] = useState<boolean | null>(null);
-  const [showResultsStatus, setShowResultsStatus] = useState<boolean | null>(null);
+  const [aspirations, setAspirations] = useState<Aspiration[] | null>(null);
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
 
@@ -57,20 +55,16 @@ export default function AdminPage() {
   useEffect(() => {
     if (isAuthenticated) {
       setLoading(true);
-      Promise.all([
-        getCandidates(),
-        getVotingStatus(),
-        getShowResultsStatus(),
-      ]).then(([candidatesData, votingStatusData, showResultsData]) => {
-            setCandidates(candidatesData);
-            setVotingStatus(votingStatusData);
-            setShowResultsStatus(showResultsData);
+      getAspirations()
+        .then((aspirationsData) => {
+            setAspirations(aspirationsData);
             setLoading(false);
-      }).catch(err => {
+        })
+        .catch(err => {
             console.error(err);
-            toast({ variant: 'destructive', title: 'Gagal memuat data' });
+            toast({ variant: 'destructive', title: 'Gagal memuat data aspirasi' });
             setLoading(false);
-      });
+        });
     }
   }, [isAuthenticated, toast]);
 
@@ -97,38 +91,50 @@ export default function AdminPage() {
     toast({ title: "Logout Berhasil" });
     document.cookie = `${AUTH_COOKIE_NAME}=; path=/; max-age=0`;
     setIsAuthenticated(false);
-    setCandidates(null);
-    setVotingStatus(null);
-    setShowResultsStatus(null);
-    // No need to set loading, will go back to login form
+    setAspirations(null);
   }
 
-  if (loading) {
+  const handleRefresh = async () => {
+      setLoading(true);
+       getAspirations()
+        .then((aspirationsData) => {
+            setAspirations(aspirationsData);
+            setLoading(false);
+            toast({title: "Data aspirasi berhasil diperbarui."})
+        })
+        .catch(err => {
+            console.error(err);
+            toast({ variant: 'destructive', title: 'Gagal memuat data aspirasi' });
+            setLoading(false);
+        });
+  }
+
+  if (loading && !aspirations) {
       return (
-        <div className="flex items-center justify-center min-h-screen">
+        <div className="flex items-center justify-center min-h-screen bg-neutral-950">
           <Skeleton className="h-[80vh] w-[90vw] rounded-2xl" />
         </div>
       );
   }
   
-  if (isAuthenticated && candidates !== null && votingStatus !== null && showResultsStatus !== null) {
+  if (isAuthenticated && aspirations !== null) {
     return <AdminDashboard
-        initialCandidates={candidates}
-        initialVotingStatus={votingStatus} 
-        initialShowResultsStatus={showResultsStatus}
+        initialAspirations={aspirations}
         onLogout={handleLogout}
+        onRefresh={handleRefresh}
+        isRefreshing={loading}
     />;
   }
 
   return (
-    <div className="flex items-center justify-center py-12 min-h-screen">
+    <div className="flex items-center justify-center py-12 min-h-screen bg-neutral-950">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <div className="mx-auto bg-primary/10 p-3 rounded-full w-fit">
             <Lock className="w-8 h-8 text-primary" />
           </div>
-          <CardTitle className="font-headline mt-4">Login Dasbor Admin</CardTitle>
-          <CardDescription>Masukkan kata sandi untuk mengakses dasbor pemilihan.</CardDescription>
+          <CardTitle className="font-headline mt-4">Dasbor Admin Aspirasi</CardTitle>
+          <CardDescription>Masukkan kata sandi untuk mengakses dasbor.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>

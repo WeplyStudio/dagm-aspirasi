@@ -3,8 +3,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: "E-Voting DAGM",
-  description: "Platform e-voting untuk pemilihan ketua DAGM (Komunitas Aspirasi Generasi Muda).",
+  title: "Kotak Suara Aspirasi DAGM",
+  description: "Sampaikan aspirasi Anda untuk kemajuan Komunitas Aspirasi Generasi Muda (DAGM).",
 };
 
 export default function RootLayout({

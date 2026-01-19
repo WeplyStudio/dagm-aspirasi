@@ -9,39 +9,36 @@ if (!uri) {
 let client: MongoClient;
 let clientPromise: Promise<MongoClient>;
 
-// In production mode, it's best to not use a global variable.
-if (process.env.NODE_ENV === 'production') {
-  client = new MongoClient(uri);
-  clientPromise = client.connect();
-} else {
+if (process.env.NODE_ENV === "development") {
   // In development mode, use a global variable so that the value
   // is preserved across module reloads caused by HMR (Hot Module Replacement).
   let globalWithMongo = global as typeof global & {
-    _mongoClientPromise?: Promise<MongoClient>
-  }
+    _mongoClientPromise?: Promise<MongoClient>;
+  };
+
   if (!globalWithMongo._mongoClientPromise) {
     client = new MongoClient(uri);
-    globalWithMongo._mongoClientPromise = client.connect()
+    globalWithMongo._mongoClientPromise = client.connect();
   }
-  clientPromise = globalWithMongo._mongoClientPromise
+  clientPromise = globalWithMongo._mongoClientPromise;
+} else {
+  // In production mode, it's best to not use a global variable.
+  client = new MongoClient(uri);
+  clientPromise = client.connect();
 }
+
 
 export async function getDb() {
     const client = await clientPromise;
     return client.db();
 }
 
-export async function getCandidatesCollection(): Promise<Collection<Document>> {
-    const db = await getDb();
-    return db.collection('candidates');
-}
-
-export async function getVotersCollection(): Promise<Collection<Document>> {
-    const db = await getDb();
-    return db.collection('voters');
-}
-
 export async function getSettingsCollection(): Promise<Collection<Document>> {
     const db = await getDb();
     return db.collection('settings');
+}
+
+export async function getAspirationsCollection(): Promise<Collection<Document>> {
+    const db = await getDb();
+    return db.collection('aspirations');
 }
