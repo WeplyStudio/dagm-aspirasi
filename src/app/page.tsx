@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -10,22 +9,19 @@ import { z } from 'zod';
 import { submitAspiration } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { ConfettiCelebration } from '@/components/confetti-celebration';
 import Link from 'next/link';
 
 const FAQS = [
-  { q: "Apakah aspirasi saya akan bersifat anonim?", a: "Ya, Anda bisa mengirimkan aspirasi secara anonim. Mengisi nama dan kelas bersifat opsional dan hanya digunakan untuk konteks jika diperlukan." },
+  { q: "Apakah aspirasi saya akan bersifat anonim?", a: "Ya, semua aspirasi yang dikirim bersifat anonim untuk menjamin kebebasan berpendapat." },
   { q: "Siapa yang akan melihat aspirasi saya?", a: "Aspirasi yang masuk akan ditinjau oleh pengurus DAGM yang berwenang melalui dasbor admin yang aman." },
   { q: "Bisakah saya mengirim lebih dari satu aspirasi?", a: "Tentu saja! Anda bisa mengirimkan aspirasi sebanyak yang Anda perlukan. Setiap aspirasi akan tercatat sebagai masukan yang terpisah." },
   { q: "Untuk apa aspirasi ini digunakan?", a: "Semua aspirasi yang terkumpul akan menjadi bahan evaluasi dan pertimbangan dalam menentukan arah kebijakan dan program kerja DAGM ke depan." }
 ];
 
 const aspirationSchema = z.object({
-  name: z.string().optional(),
-  className: z.string().optional(),
   aspiration: z.string().min(10, 'Aspirasi minimal 10 karakter.'),
 });
 
@@ -53,8 +49,6 @@ export default function Home() {
   const form = useForm<AspirationFormValues>({
     resolver: zodResolver(aspirationSchema),
     defaultValues: {
-      name: "",
-      className: "",
       aspiration: "",
     },
   });
@@ -62,8 +56,6 @@ export default function Home() {
   const confirmSubmit = async (data: AspirationFormValues) => {
     setIsSubmitting(true);
     const formData = new FormData();
-    formData.append('name', data.name || '');
-    formData.append('className', data.className || '');
     formData.append('aspiration', data.aspiration);
     
     const result = await submitAspiration(formData);
@@ -153,21 +145,6 @@ export default function Home() {
             <div className="bg-neutral-900 border border-white/10 rounded-2xl p-8 shadow-2xl shadow-black/20">
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(confirmSubmit)} className="space-y-6">
-                        <div className="grid md:grid-cols-2 gap-6">
-                            <FormField control={form.control} name="name" render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Nama (Opsional)</FormLabel>
-                                    <FormControl><Input placeholder="Nama Anda" {...field} /></FormControl>
-                                </FormItem>
-                            )} />
-                             <FormField control={form.control} name="className" render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Kelas (Opsional)</FormLabel>
-                                    <FormControl><Input placeholder="cth: XII IPA 1" {...field} /></FormControl>
-                                </FormItem>
-                            )} />
-                        </div>
-
                         <FormField control={form.control} name="aspiration" render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Aspirasi Anda</FormLabel>

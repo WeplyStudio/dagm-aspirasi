@@ -169,8 +169,6 @@ export function AdminDashboard({
                                     <TableHeader>
                                         <TableRow className="border-b-white/10 hover:bg-neutral-900">
                                             <TableHead className="w-[150px]">Tanggal</TableHead>
-                                            <TableHead className="w-[150px]">Nama</TableHead>
-                                            <TableHead className="w-[120px]">Kelas</TableHead>
                                             <TableHead>Isi Aspirasi</TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -178,8 +176,6 @@ export function AdminDashboard({
                                         {aspirations.map((item) => (
                                             <TableRow key={item.id} className="border-b-white/5 hover:bg-neutral-800/50">
                                                 <TableCell className="text-neutral-400">{format(new Date(item.createdAt), 'dd MMM yyyy, HH:mm', { locale: id })}</TableCell>
-                                                <TableCell className="font-medium">{item.name}</TableCell>
-                                                <TableCell>{item.className}</TableCell>
                                                 <TableCell className="whitespace-pre-wrap">{item.aspiration}</TableCell>
                                             </TableRow>
                                         ))}

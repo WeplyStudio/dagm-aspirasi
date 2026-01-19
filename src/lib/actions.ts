@@ -25,8 +25,6 @@ function docToAspiration(doc: any): Aspiration {
 // --- Aspiration Logic ---
 
 const aspirationSchema = z.object({
-  name: z.string().optional(),
-  className: z.string().optional(),
   aspiration: z.string().min(10, "Aspirasi minimal 10 karakter."),
 });
 
@@ -41,8 +39,6 @@ export async function submitAspiration(formData: FormData) {
     try {
         const collection = await getAspirationsCollection();
         await collection.insertOne({
-            name: parsed.data.name || "Anonim",
-            className: parsed.data.className || "-",
             aspiration: parsed.data.aspiration,
             createdAt: new Date(),
         });
