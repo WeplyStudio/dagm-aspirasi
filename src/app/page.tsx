@@ -108,7 +108,6 @@ export default function Home() {
             <span className="font-bold text-lg tracking-tight text-white">Kotak Aspirasi DAGM</span>
           </a>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-400">
-            <Link href="/admin" className="hover:text-white transition-colors">Dasbor Admin</Link>
             <button onClick={() => scrollToSection('faq')} className="hover:text-white transition-colors">FAQ</button>
           </div>
         </div>
@@ -222,7 +221,6 @@ const Footer = () => {
                         <h4 className="font-bold text-white mb-6 text-lg">Menu</h4>
                         <ul className="space-y-4 text-neutral-400">
                             <li><Link href="/" className="hover:text-blue-400 transition-colors flex items-center gap-2"><ChevronRight size={14} /> Kirim Aspirasi</Link></li>
-                            <li><Link href="/admin" className="hover:text-blue-400 transition-colors flex items-center gap-2"><ChevronRight size={14} /> Dasbor Admin</Link></li>
                             <li><Link href="/#faq" className="hover:text-blue-400 transition-colors flex items-center gap-2"><ChevronRight size={14} /> FAQ</Link></li>
                         </ul>
                     </div>

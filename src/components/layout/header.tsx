@@ -18,7 +18,6 @@ export function Header() {
         </Link>
         <div className="hidden md:flex flex-1 items-center space-x-2">
            <Link href="/#faq" className="px-4 py-2 text-sm font-medium text-neutral-400 hover:text-white transition-colors">FAQ</Link>
-           <Link href="/admin" className="px-4 py-2 text-sm font-medium text-neutral-400 hover:text-white transition-colors">Dasbor Admin</Link>
         </div>
         <div className="flex flex-1 items-center justify-end md:hidden">
           <Sheet>
@@ -36,9 +35,6 @@ export function Header() {
                 </Button>
                 <Button asChild variant="link" className={cn("text-neutral-400 hover:text-white transition-colors duration-200 text-lg justify-start py-6", pathname === "/#faq" && "text-white font-semibold")}>
                     <Link href="/#faq">FAQ</Link>
-                </Button>
-                 <Button asChild variant="link" className={cn("text-neutral-400 hover:text-white transition-colors duration-200 text-lg justify-start py-6", pathname === "/admin" && "text-white font-semibold")}>
-                    <Link href="/admin">Dasbor Admin</Link>
                 </Button>
               </nav>
             </SheetContent>
