@@ -44,6 +44,7 @@ export async function submitAspiration(formData: FormData) {
         });
         
         revalidatePath("/admin");
+        revalidatePath("/");
         return { success: true };
     } catch (error) {
         console.error("Gagal mengirim aspirasi:", error);
@@ -59,6 +60,16 @@ export async function getAspirations(): Promise<Aspiration[]> {
     } catch (error) {
         console.error("Gagal mengambil aspirasi:", error);
         return [];
+    }
+}
+
+export async function getTotalAspirationsCount(): Promise<number> {
+    try {
+        const collection = await getAspirationsCollection();
+        return await collection.countDocuments();
+    } catch (error) {
+        console.error("Gagal mengambil jumlah aspirasi:", error);
+        return 0;
     }
 }
 
